@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Funding Dashboard</title>
+
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5ff;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;   /* reduced */
+    min-height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 20px 15px; /* slightly reduced padding */
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5f5;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+    color: white;
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+    min-height: 100vh;
+}
+
+/* Sections */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Chat panel */
+.chat-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px); /* pushes chatbot down */
+}
+
+.chat-panel {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+#chat-box {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f9fafb;
+    margin-bottom: 10px;
+}
+
+.chat-user {
+    background: #1e40af;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    max-width: 75%;
+    margin-left: auto;
+}
+
+.chat-ai {
+    background: #e5e7eb;
+    color: #111827;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    max-width: 75%;
+}
+
+textarea {
+    width: 100%;
+    height: 60px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    resize: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px;
+    width: 100%;
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+.hero {
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+    color: white;
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+.hero {
+    display: none;
+}
+.scheme-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #1e40af;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.scheme-link:hover {
+    text-decoration: underline;
+}
+.status-chart {
+    height: 300px;
+    position: relative;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🌍 AI Funding</h2>
+        <a href="#" onclick="showSection('dashboard');return false;">Dashboard</a>
+        <a href="#" onclick="showSection('schemes');return false;">Funding Schemes</a>
+        <a href="#" onclick="showSection('status');return false;">Status</a>
+        <a onclick="showSection('dashboard')">AI Chatbot</a>
+
+        
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h1>AI Funding Assistant</h1>
+
+            <div class="chat-wrapper">
+                <div class="chat-panel">
+                    <h3>Chatbot</h3>
+                    <div id="chat-box"></div>
+
+                    <textarea id="question"
+                        placeholder="Ask in any language (Malayalam, Hindi, Tamil, etc.)"></textarea>
+
+                    <button onclick="askAI()">Ask AI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FUNDING SCHEMES -->
+        <div id="schemes" class="section">
+            <h2>Startup Funding Schemes (Government of India)</h2>
+
+            <div class="card">
+                <h4>Startup India Seed Fund Scheme (SISFS)</h4>
+                <p>Early-stage funding for proof of concept, prototypes, and market entry.</p>
+                <p><b>Funding:</b> Up to ₹20 Lakhs (Grant)</p>
+                <p><b>Eligibility:</b> DPIIT-recognized startups</p>
+                <a class="scheme-link"
+   href="https://www.startupindia.gov.in/content/sih/en/government-schemes.html"
+   target="_blank">
+   View official page →
+</a>
+
+
+            </div>
+
+            <div class="card">
+                <h4>Fund of Funds for Startups (FFS)</h4>
+                <p>SIDBI-managed fund investing in venture capital funds supporting startups.</p>
+                <p><b>Support:</b> Equity via AIFs</p>
+                <a class="scheme-link"
+   href="https://www.startupindia.gov.in/content/sih/en/funding/fund-of-funds-for-startups.html"
+   target="_blank">
+   View official page →
+</a>
+
+            </div>
+
+            <div class="card">
+                <h4>Credit Guarantee Scheme for Startups (CGSS)</h4>
+                <p>Collateral-free loans supported by government credit guarantee.</p>
+                <p><b>Coverage:</b> Up to ₹20 Crore</p>
+                <a class="scheme-link"
+   href="https://www.startupindia.gov.in/content/sih/en/government-schemes/credit-guarantee-scheme-for-startups.html"
+   target="_blank">
+   View official page →
+</a>
+
+            </div>
+
+            <div class="card">
+                <h4>Stand-Up India Scheme</h4>
+                <p>Loans for women and SC/ST entrepreneurs to start greenfield enterprises.</p>
+                <p><b>Loan:</b> ₹10 Lakhs – ₹1 Crore</p>
+                <a class="scheme-link"
+   href="https://www.standupmitra.in"
+   target="_blank">
+   View official page →
+</a>
+
+            </div>
+
+            <div class="card">
+                <h4>Atal Innovation Mission (AIM)</h4>
+                <p>Promotes innovation through incubators and mentorship programs.</p>
+            </div>
+            <a class="scheme-link"
+   href="https://www.aim.gov.in"
+   target="_blank">
+   View official page →
+</a>
+
+        </div>
+
+       <div id="status" class="section">
+    <h2>Application Status Overview</h2>
+    <p>Visual representation of startup funding applications.</p>
+
+    <div class="card">
+        <h3>Application Status</h3>
+        <div class="status-chart">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Year-wise Applications</h3>
+        <div class="status-chart">
+            <canvas id="yearChart"></canvas>
+        </div>
+    </div>
+</div>
+
+
+        <!-- CHATBOT -->
+        <div id="chatbot" class="section">
+            <h2>AI Chatbot</h2>
+            <p>Please use the chatbot from the Dashboard.</p>
+        </div>
+
+        <!-- SETTINGS -->
+        
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    
+    function loadStatusCharts() {
+
+    // -------- Application Status (Doughnut) --------
+    const statusCtx = document.getElementById("statusChart");
+    if (statusCtx) {
+        new Chart(statusCtx, {
+    type: "doughnut",
+    data: {
+        labels: ["Applied", "Under Review", "Approved", "Rejected"],
+        datasets: [{
+            data: [45, 25, 20, 10],
+            backgroundColor: ["#3b82f6", "#facc15", "#22c55e", "#ef4444"]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            datalabels: {
+                color: "#fff",
+                font: { weight: "bold" },
+                formatter: (value, ctx) => {
+                    const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                    return ((value / total) * 100).toFixed(0) + "%";
+                }
+            },
+            legend: {
+                position: "top"
+            }
+        }
+    },
+    plugins: [ChartDataLabels]
+});
+
+    }
+
+    // -------- Year-wise Applications (Bar) --------
+    const yearCtx = document.getElementById("yearChart");
+    if (yearCtx) {
+        new Chart(yearCtx, {
+            type: "bar",
+            data: {
+                labels: ["2020", "2021", "2022", "2023", "2024"],
+                datasets: [{
+                    label: "Applications",
+                    data: [120, 180, 260, 320, 400],
+                    backgroundColor: "#1e40af"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+}
+
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec =>
+        sec.classList.remove('active')
+    );
+
+    document.getElementById(id).classList.add('active');
+
+    // ✅ Load charts when Status is opened
+    if (id === "status") {
+        setTimeout(loadStatusCharts, 100);
+    }
+}
+
+</script>
+<script>
+    // Redirect AI Chatbot menu to Dashboard
+    window.onload = function () {
+        showSection("dashboard");
+    };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+
+</body>
+</html>
